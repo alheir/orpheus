@@ -1,14 +1,20 @@
 # orpheus
 
-Reemplazo mínimo de Volume2 para Windows 11. Un exe residente en la bandeja, sin dependencias.
+<img src="assets/preview.png" width="64" align="right">
 
-- **Rueda sobre la taskbar** (cualquier monitor): volumen ±2% con el flyout nativo.
-- **Click izquierdo en el ícono**: vuelve a la salida anterior (auris ↔ parlantes).
-- **Click derecho**: elegir salida/entrada, "Iniciar con Windows", salir.
+Tiny Volume2 replacement for Windows 11. A single ~270 KB tray exe, no runtime.
+
+- **Scroll over the taskbar** (any monitor): volume ±2% with the native flyout.
+- **Left-click the tray icon**: switch back to the previous output (headphones ↔ speakers).
+- **Right-click**: pick any output/input device, toggle "start with Windows", quit.
+
+## Build
+
+Needs Rust and the Windows SDK (`rc.exe`, for the exe icon).
 
 ```
 cargo build --release   # -> target\release\orpheus.exe
 ```
 
-Tip: deshabilitá las salidas que no usás (p. ej. el HDMI del monitor) en
-Configuración > Sistema > Sonido > dispositivo > *No permitir*; así no aparecen.
+Tip: disable outputs you never use (e.g. a monitor's HDMI audio) in
+Settings > System > Sound > device > *Don't allow*, so they don't show up.

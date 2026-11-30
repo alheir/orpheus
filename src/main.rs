@@ -170,8 +170,8 @@ fn menu(hwnd: HWND) {
             }
             add(MF_SEPARATOR, 0, "");
         };
-        section("Salida", &outs, &dout, ID_OUT);
-        section("Entrada", &ins, &din, ID_IN);
+        section("Output", &outs, &dout, ID_OUT);
+        section("Input", &ins, &din, ID_IN);
         add(
             MF_STRING
                 | if autostart() {
@@ -180,9 +180,9 @@ fn menu(hwnd: HWND) {
                     MF_UNCHECKED
                 },
             ID_AUTOSTART,
-            "Iniciar con Windows",
+            "Start with Windows",
         );
-        add(MF_STRING, ID_EXIT, "Salir");
+        add(MF_STRING, ID_EXIT, "Quit");
 
         let mut pt = POINT::default();
         let _ = GetCursorPos(&mut pt);

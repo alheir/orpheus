@@ -72,6 +72,18 @@ fn wide(s: &str) -> Vec<u16> {
     s.encode_utf16().chain([0]).collect()
 }
 
+/// Lyre from assets/orpheus.ico, at the size the tray wants (DPI-aware).
+fn icon() -> HICON {
+    static ICO: &[u8] = include_bytes!("../assets/orpheus.ico");
+    unsafe {
+        let (cx, cy) = (GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON));
+        let off = LookupIconIdFromDirectoryEx(ICO.as_ptr(), true, cx, cy, LR_DEFAULTCOLOR) as usize;
+        CreateIconFromResourceEx(&ICO[off..], true, 0x30000, cx, cy, LR_DEFAULTCOLOR)
+            .or_else(|_| LoadIconW(None, IDI_APPLICATION))
+            .unwrap_or_default()
+    }
+}
+
 fn tray(hwnd: HWND, op: NOTIFY_ICON_MESSAGE) {
     let cur = MRU.with_borrow(|m| m.cur.clone());
     let name = audio::list(eRender)
@@ -85,7 +97,7 @@ fn tray(hwnd: HWND, op: NOTIFY_ICON_MESSAGE) {
         uID: 1,
         uFlags: NIF_ICON | NIF_MESSAGE | NIF_TIP,
         uCallbackMessage: WM_TRAY,
-        hIcon: unsafe { LoadIconW(None, IDI_APPLICATION).unwrap_or_default() },
+        hIcon: icon(),
         ..Default::default()
     };
     let tip: Vec<u16> = format!("orpheus — {name}")
@@ -95,6 +107,7 @@ fn tray(hwnd: HWND, op: NOTIFY_ICON_MESSAGE) {
     nid.szTip[..tip.len()].copy_from_slice(&tip);
     unsafe {
         let _ = Shell_NotifyIconW(op, &nid);
+        let _ = DestroyIcon(nid.hIcon); // shell keeps its own copy
     }
 }
 
